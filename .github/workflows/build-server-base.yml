@@ -41,7 +41,7 @@ jobs:
     strategy:
       fail-fast: true
       matrix:
-        target: ["dev", "prod"]
+        target: ["dev", "prod", "prod-debug"]
     permissions:
       contents: read
       actions: read

@@ -1,0 +1,29 @@
+# Packages that must never end up in the distroless prod image, even when they
+# are (transitive) dependencies of runtime packages: shells, package managers
+# and general-purpose userland that would defeat the point of a minimal image.
+bash
+dash
+sh
+coreutils
+sed
+grep
+findutils
+diffutils
+tar
+gzip
+util-linux
+login
+passwd
+mount
+hostname
+debianutils
+ncurses-bin
+apt
+apt-utils
+dpkg
+debconf
+postgresql-common
+postgresql-client-common
+curl
+wget
+jq
