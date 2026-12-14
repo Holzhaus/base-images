@@ -279,10 +279,10 @@ FROM gcr.io/distroless/cc-debian13@sha256:58e12be899275afaa05f1b03051ab19037ed7f
 FROM prod-rootfs AS prod-assemble
 
 COPY --from=distroless /var/lib/dpkg/status.d /base-status.d
-COPY assemble-rootfs.pl rootfs-deny.txt /opt/
+COPY assemble-rootfs.sh rootfs-deny.txt /opt/
 
 # Roots are the runtime packages installed in prod-rootfs; the rest is resolved.
-RUN perl /opt/assemble-rootfs.pl /rootfs /base-status.d /opt/rootfs-deny.txt \
+RUN /opt/assemble-rootfs.sh /rootfs /base-status.d /opt/rootfs-deny.txt \
   jellyfin-ffmpeg7 \
   libde265-0 libexif12 libexpat1 libglib2.0-0 libgsf-1-114 liblcms2-2 liblqr-1-0 libltdl7 \
   libopenexr-3-1-30 libopenjp2-7 librsvg2-2 libspng0 libwebp7 libwebpdemux2 libwebpmux3 \
