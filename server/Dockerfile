@@ -282,7 +282,10 @@ COPY --from=distroless /var/lib/dpkg/status.d /base-status.d
 COPY assemble-rootfs.sh rootfs-deny.txt /opt/
 
 # Roots are the runtime packages installed in prod-rootfs; the rest is resolved.
-RUN /opt/assemble-rootfs.sh /rootfs /base-status.d /opt/rootfs-deny.txt \
+RUN if [ "$(arch)" = "x86_64" ]; then \
+  INTEL_PACKAGES="intel-igc-core intel-igc-opencl intel-opencl-icd-legacy1 intel-igc-core-2 intel-igc-opencl-2 intel-opencl-icd libigdgmm12"; \
+  fi && \
+  /opt/assemble-rootfs.sh /rootfs /base-status.d /opt/rootfs-deny.txt \
   jellyfin-ffmpeg7 \
   libde265-0 libexif12 libexpat1 libglib2.0-0 libgsf-1-114 liblcms2-2 liblqr-1-0 libltdl7 \
   libopenexr-3-1-30 libopenjp2-7 librsvg2-2 libspng0 libwebp7 libwebpdemux2 libwebpmux3 \
@@ -290,8 +293,7 @@ RUN /opt/assemble-rootfs.sh /rootfs /base-status.d /opt/rootfs-deny.txt \
   tini pigz ocl-icd-libopencl1 \
   postgresql-client-14 postgresql-client-15 postgresql-client-16 postgresql-client-17 postgresql-client-18 \
   perl-base libio-compress-brotli-perl \
-  intel-igc-core intel-igc-opencl intel-opencl-icd-legacy1 \
-  intel-igc-core-2 intel-igc-opencl-2 intel-opencl-icd libigdgmm12 \
+  ${INTEL_PACKAGES} \
   2> /assemble.log || { cat /assemble.log; exit 1; }; \
   tail -n +3 /assemble.log
 
